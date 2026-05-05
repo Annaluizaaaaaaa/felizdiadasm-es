@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Dia das Mães 💖</title>
+
+<style>
+    body {
+        background-image: url(blob:https://web.whatsapp.com/5d7c31fe-4443-4a79-bc8e-562b410ac837);
+        text-align: center;
+        font-family: Arial;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 50px;
+        color: white;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff4d6d;
+    }
+
+    #mensagem {
+        margin-top: 30px;
+        font-size: 22px;
+        color: white;
+        display: none;
+        animation: aparecer 2s ease-in-out;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .coracao {
+        position: absolute;
+        color: red;
+        font-size: 24px;
+        animation: subir 4s linear infinite;
+    }
+
+    @keyframes subir {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1> Feliz Dia das Mães ❤️</h1>
+
+<button onclick="mostrarMensagem()">Clique aqui</button>
+
+<div id="mensagem">
+    Mãe e vó, vocês são meu exemplo, minha força e meu amor eterno, minhas melhores amigas e minhas companheiras de vida!
+    Neste dia celebramos mais umas vez juntas e sou grata por Deus ter me mandado uma mãe e uma vó como vocês e nos permitir passar juntas todos esses anos, e os que virão.
+    Vocês merecem o mundo, nós te amamos!❤️
+</div>
+
+<script>
+function mostrarMensagem() {
+    document.getElementById("mensagem").style.display = "block";
+    criarCoracoes();
+}
+
+function criarCoracoes() {
+    setInterval(() => {
+        let coracao = document.createElement("div");
+        coracao.classList.add("coracao");
+        coracao.innerHTML = "❤️";
+
+        coracao.style.left = Math.random() * 100 + "vw";
+        coracao.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+            coracao.remove();
+        }, 4000);
+
+    }, 300);
+}
+</script>
+
+</body>
+</html>
